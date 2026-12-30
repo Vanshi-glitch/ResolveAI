@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResolveAI · Incident Intelligence</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header class="top"><div class="wrap nav"><div class="identity"><span class="logo" aria-hidden="true">R<span>.</span></span><div><strong>ResolveAI</strong><small>INCIDENT INTELLIGENCE</small></div></div><a class="status" href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9" target="_blank" rel="noopener noreferrer"><i></i> NYC OPEN DATA</a></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="eyebrow">SERVICE OPERATIONS &nbsp;/&nbsp; HISTORICAL REPLAY</span><h1>Know what needs<br>attention <em>first.</em></h1><p>Explore a sample of NYC 311 requests, spot cases at risk of missing the demo 72-hour resolution target, and see why each case was flagged.</p></div>
+<div class="heroSide"><label for="week">SAMPLED WEEK</label><select id="week" aria-label="Sampled week"></select><span id="asof">Loading replay…</span></div></section>
+<p class="error" id="error" role="alert" hidden></p>
+<section class="kpis" aria-label="Key figures">
+<article><span>SAMPLED REQUESTS</span><b id="total">—</b><small>Selected opening week</small></article>
+<article><span>ACTUAL LATE <sup>HISTORICAL</sup></span><b id="rate">—</b><small>Outcome known after the target</small></article>
+<article><span>OPEN IN REPLAY</span><b id="open">—</b><small>From holdout windows to date</small></article>
+<article class="accentCard"><span>PAST 72 HOURS</span><b id="over">—</b><small id="watch">— more flagged for review</small></article>
+</section>
+<div class="two">
+<section class="panel"><div class="head"><div><span class="eyebrow">RETROSPECTIVE</span><h2>Late resolution by week</h2></div><span class="pill">8 sampled weeks</span></div><div id="trend" class="trend" role="img" aria-label="Bar chart of historical late resolution rates"></div></section>
+<section class="panel"><div class="head"><div><span class="eyebrow">WEEKLY BRIEF</span><h2>What to review</h2></div><button id="copy" type="button" class="quiet">Copy</button></div><p id="brief" class="brief"></p><div id="agencies" class="agencies" aria-label="Agency sample totals"></div><span id="copied" role="status"></span></section>
+</div>
+<section class="panel queue"><div class="head"><div><span class="eyebrow">HISTORICAL REPLAY</span><h2>Priority queue</h2><p>Past-target requests first, then by predicted late risk. Select a request to inspect the model’s factors.</p></div><div class="queueActions"><label for="filter">State</label><select id="filter"><option value="all">All states</option><option>Overdue</option><option>Watch</option><option>Routine</option></select><a class="quiet" id="download" download>Export CSV</a></div></div>
+<div class="table"><table><thead><tr><th>Request</th><th>Agency</th><th>Borough</th><th>Replay state</th><th>Creation risk</th><th>Elapsed</th></tr></thead><tbody id="rows"></tbody></table></div><div class="tableFooter"><span id="rowcount"></span><button type="button" class="quiet" id="more">Show more</button></div></section>
+<div class="two bottom">
+<section class="panel"><div class="head"><div><span class="eyebrow">HOLDOUT EVALUATION</span><h2>Does the model help?</h2></div><span class="pill" id="test-count"></span></div><p>Out-of-time results compared with predicting the same training late rate for every request. Higher AUC and F1 are better; lower Brier is better.</p><div class="table metrics"><table><thead><tr><th>Metric</th><th>Logistic model</th><th>Baseline</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="data-notes" class="muted"></p></section>
+<section class="panel"><div class="head"><div><span class="eyebrow">CREATION-TIME SCORING</span><h2>Try a new request</h2></div><span class="pill">No data is saved</span></div><form id="predict"><div class="fields"><label>Agency<select name="agency" required></select></label><label>Borough<select name="borough" required></select></label><label>Request type<select name="complaint_type" required></select></label><label>Channel<select name="open_data_channel_type" required></select></label><label class="wide">Opened in New York time<input name="created" type="datetime-local" value="2025-11-20T13:00" required></label></div><button class="primary" type="submit">Score request</button></form><p class="muted">This model uses creation-time values as a proxy, not a live staffing or routing system.</p></section>
+</div>
+<footer><strong>ResolveAI</strong><p>Student portfolio demo. The 72-hour rule is invented for this project, not an NYC service guarantee. Results cover sampled public requests only, not all NYC 311 tickets.</p></footer>
+</main>
+<dialog id="details"><div class="head"><div><span class="eyebrow">MODEL EXPLANATION</span><h2 id="detail-title">Why this score?</h2></div><button class="quiet" id="close-detail" type="button">Close</button></div><p id="detail-score"></p><p class="muted">Positive factors raise log-odds; negative factors lower them. These are model associations, not causes.</p><ul id="factors"></ul></dialog>
+</body></html>

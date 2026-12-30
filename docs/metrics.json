@@ -1,0 +1,72 @@
+{
+  "available_at": "ticket creation, using recorded fields as proxy",
+  "source": "NYC Open Data 311 | weekly sampled historical snapshot",
+  "snapshot_sha256": "16965b6392478001a6393ae5e530a99f8804626615303ade65259be896807142",
+  "sklearn": "1.8.0",
+  "demo_sla_hours": 72,
+  "label_cutoff": "2026-06-01 00:00:00-04:00",
+  "counts": {
+    "loaded": 14400,
+    "excluded": 5
+  },
+  "cohorts": {
+    "train": {
+      "n": 8995,
+      "late_rate": 0.3528,
+      "earliest": "2025-08-04 07:00:00-04:00",
+      "latest": "2025-10-09 10:20:15-04:00"
+    },
+    "validation": {
+      "n": 2700,
+      "late_rate": 0.2926,
+      "earliest": "2025-10-17 11:00:11-04:00",
+      "latest": "2025-10-27 08:29:03-04:00"
+    },
+    "test": {
+      "n": 2700,
+      "late_rate": 0.3593,
+      "earliest": "2025-11-04 09:00:00-05:00",
+      "latest": "2025-11-20 14:24:52-05:00"
+    }
+  },
+  "validation_f1_threshold": 0.26,
+  "baseline_validation_f1_threshold": 0.35,
+  "test_metrics": {
+    "logistic": {
+      "roc_auc": 0.9391,
+      "pr_auc_ap": 0.8766,
+      "brier": 0.0911,
+      "precision": 0.764,
+      "recall": 0.9144,
+      "f1": 0.8325,
+      "confusion_matrix": [
+        [
+          1456,
+          274
+        ],
+        [
+          83,
+          887
+        ]
+      ]
+    },
+    "prevalence_baseline": {
+      "roc_auc": 0.5,
+      "pr_auc_ap": 0.3593,
+      "brier": 0.2302,
+      "precision": 0.3593,
+      "recall": 1.0,
+      "f1": 0.5286,
+      "confusion_matrix": [
+        [
+          0,
+          1730
+        ],
+        [
+          0,
+          970
+        ]
+      ]
+    }
+  }
+}
